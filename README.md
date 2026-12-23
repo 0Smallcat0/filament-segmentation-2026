@@ -72,8 +72,8 @@ python -m unittest discover -s tests -v    # 12 unit tests
 Evaluation protocol:
 
 - **Grouped folds.** The 707 training observations (1,154 annotator records) are split into five folds by observation, so all annotators of one image stay on the same side of a split.
-- **Medoid reference.** For each observation the annotator with the highest mean semantic IoU to the other annotators is the training target and the validation reference.
-- **Metric.** The competition PQ with matches at IoU > 0.5, plus a strict one-to-one variant, and counts of one-to-many and many-to-one relations at any positive overlap.
+- **Medoid reference.** For each observation the annotator with the highest mean semantic IoU to the other annotators is the training target and the validation reference; with two annotators they tie and the record with the lower identifier is used.
+- **Metric.** The competition PQ with matches at IoU > 0.5, plus a strict one-to-one variant, and counts of one-to-many and many-to-one relations at any positive overlap. Scores here use the medoid record only; the organiser's [self-evaluation notebook](https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook) scores predictions against every annotator record and pools the counts, so held-out values are not directly comparable with leaderboard scores.
 - **Pooling and uncertainty.** PQ over several folds is computed from summed TP, FP, FN and IoU totals. The 95% interval is a percentile bootstrap over the 707 held-out observations (1,000 resamples).
 - **Selection.** The detector score and the minimum area were selected on fold 1 and confirmed on fold 0.
 - **Provenance.** Every training run records hashes of the annotation file, each image, the source code, the settings and the environment; pooling refuses folds whose hashes or split membership disagree.
@@ -102,6 +102,6 @@ Kaggle Python 3.13.16, PyTorch 2.11.0+cu130, torchvision 0.26.0+cu130, NumPy 2.1
 
 Only the competition training images and annotations are used for training, and only the test images are read at inference. No external solar data, test annotation, lookup table or precomputed prediction is used.
 
-The training and crop code derives from [Nomannic19's notebook](https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner) (Apache-2.0), and the per-image inference code in `baseline/handoff.py` from [phuongncn's notebook](https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff). The grouped held-out design was informed by [ektarr's notebook](https://www.kaggle.com/code/ektarr/new-metric-solar-filament). All weights in this repository were trained by us from generic COCO and ImageNet initialisations under the protocol above.
+The training and crop code derives from [Nomannic19's notebook](https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner) (Apache-2.0), and the per-image inference code in `baseline/handoff.py` from [phuongncn's notebook](https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff) (author display name Fususu). The grouped held-out design was informed by [ektarr's notebook](https://www.kaggle.com/code/ektarr/new-metric-solar-filament). All weights in this repository were trained by us from generic COCO and ImageNet initialisations under the protocol above.
 
-Code in this repository is released under the MIT licence (`LICENSE`); files derived from the notebooks above remain under their original terms.
+Code in this repository is released under the MIT licence (`LICENSE`); files derived from the notebooks above remain under their original terms (see `NOTICE`).

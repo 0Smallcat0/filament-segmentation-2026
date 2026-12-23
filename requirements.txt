@@ -7,3 +7,4 @@ torch==2.11.0
 torchvision==0.26.0
 segmentation-models-pytorch==0.4.0
 jupyter==1.1.1
+# yolo/ comparison only (installed by yolo/make_kernel.py): ultralytics==8.4.103, pycocotools==2.0.11
