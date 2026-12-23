@@ -1,3 +1,6 @@
+# Derived from the public Kaggle notebook "[CV] Solar Filament | Mask R-CNN + U-Net Refiner" by nomannic19
+# (https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner), Apache License 2.0.
+# Modified for this repository: notebook cells turned into a module that trains under our folds. See NOTICE.
 import cv2, numpy as np, pandas as pd, torch
 from tqdm.auto import tqdm
 

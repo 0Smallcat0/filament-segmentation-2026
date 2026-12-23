@@ -1,0 +1,68 @@
+{
+  "config": {
+    "detector_score": 0.8,
+    "refiner_threshold": 0.7,
+    "min_area": 256,
+    "close_radius": 2
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "observations": 142,
+      "official_pq": 0.4495219840255441
+    },
+    {
+      "fold": 1,
+      "observations": 142,
+      "official_pq": 0.41170036434545804
+    },
+    {
+      "fold": 2,
+      "observations": 141,
+      "official_pq": 0.3814168546178992
+    },
+    {
+      "fold": 3,
+      "observations": 141,
+      "official_pq": 0.4082307740289497
+    },
+    {
+      "fold": 4,
+      "observations": 141,
+      "official_pq": 0.40843486034146564
+    }
+  ],
+  "fold_mean": 0.41186096747186335,
+  "fold_sample_std": 0.024342034031627612,
+  "pooled_official_pq": 0.41230184401813436,
+  "bootstrap": {
+    "unit": "held-out observation",
+    "observations": 707,
+    "samples": 1000,
+    "seed": 20261110,
+    "method": "percentile, linear interpolation",
+    "official_pq_ci95": [
+      0.40211413459056694,
+      0.4222772686006623
+    ]
+  },
+  "interpretation": "Held-out medoid OOF only; selection on these folds is optimistic. Not a public test-score interval.",
+  "validation": {
+    "train_json_sha256": "5da9e92b5a1a1947fd5d57adb6688269625c48ec1ef884daf2a01618c9ed54a1",
+    "selection_sha256": "c48ec4505791ba2cf54eb72a8fb299a7892a4bdc2e9e8e16932722b2eb9d7b7c",
+    "result_sha256": {
+      "..\\out-grid-fold0\\grid.json": "9b2ab9389fbb62dcc88658bd83a33736fafb81e11e59ce28badb756a066cc8d0",
+      "..\\out-grid-fold1\\grid.json": "1e675a5d0eee6f5f9a713df136e191589d610d4e59e76a08c1881cba8695dc8a",
+      "..\\out-grid-fold2\\grid.json": "b9a44a6fc140f09afe5e54c11b4a623080ac41f6e53d1cad896925d058673500",
+      "..\\out-grid-fold3\\grid.json": "b6b1c74eb3fe9d8ff9bf657ff6e3f8b2bc3c0731dade25e90702e9b6798f42e8",
+      "..\\out-grid-fold4\\grid.json": "a23ccd6c1eec8ec01e2af551a82dd7a2b4d4a6e6f06d63cf7ce6067345674df2"
+    },
+    "manifest_sha256": {
+      "..\\out-baseline-fold0\\provenance_fold0.json": "aa70c7b33caef4c8cbeedf18e291852109008ee56e6341882218b800501e4c32",
+      "..\\out-baseline-fold1\\provenance_fold1.json": "b02cedda850496e5e9de6315fdb4551447aa272afc56520849b2280000338a94",
+      "..\\out-baseline-fold2\\solar_filaments_final\\provenance_fold2.json": "f1de65fa0882e9f82593d3305354ef1d27f337df5f6c4b94d9ff342abee58d3b",
+      "..\\out-baseline-fold3\\solar_filaments_final\\provenance_fold3.json": "327df7c879c81e316e6962be31eb18c65b58f2d84d2ff6b90e508d75b5f9af4c",
+      "..\\out-baseline-fold4\\solar_filaments_final\\provenance_fold4.json": "e3cd36fb7cf2c8393d2e517bfb96df4312e9869c29b00fca576745f3a602d72c"
+    }
+  }
+}

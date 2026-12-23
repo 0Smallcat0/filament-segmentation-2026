@@ -1,0 +1,25 @@
+{
+  "config": {
+    "detector_score": 0.8,
+    "refiner_threshold": 0.7,
+    "min_area": 256,
+    "close_radius": 2
+  },
+  "empty": 2,
+  "official": {
+    "tp": 2957,
+    "fp": 1454,
+    "fn": 2274,
+    "sum_iou": 1987.7071900114258,
+    "pq": 0.41230184401813436
+  },
+  "one_to_one": {
+    "tp": 2956,
+    "fp": 1454,
+    "fn": 2275,
+    "sum_iou": 1986.9778413524218,
+    "pq": 0.41219330802871523
+  },
+  "one_gt_to_many_predictions_iou_gt_0": 102,
+  "many_gt_to_one_prediction_iou_gt_0": 211
+}

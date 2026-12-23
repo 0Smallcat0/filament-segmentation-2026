@@ -1,9 +1,9 @@
 The MIT licence in LICENSE covers the code written for this project. The files below are
-derived from public Kaggle notebooks and remain under the terms of those notebooks.
+derived from public Kaggle notebooks, both released under the Apache License 2.0 (stated on their Kaggle pages,
+read 2026-12-23; full text in LICENSE-APACHE-2.0), and remain under that licence.
 
 baseline/detector.py, baseline/refiner.py
-  Derived from "[CV] Solar Filament | Mask R-CNN + U-Net Refiner" by Nomannic19 (Apache License 2.0,
-  full text in LICENSE-APACHE-2.0).
+  Derived from "[CV] Solar Filament | Mask R-CNN + U-Net Refiner" by Nomannic19.
   https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner
   Changed by us: adapted from notebook cells into modules that train under this project's folds.
 
@@ -11,3 +11,5 @@ baseline/handoff.py
   Inference code of "LB 0.70 | Topology-Safe Solar Filaments Handoff" by phuongncn (display name Fususu).
   https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff
   Changed by us: the notebook's main() entry point is removed; used with our own weights.
+  The header comment was added on 2026-12-23. The run records and report/refiner-ablation-fold0.json hold the
+  SHA-256 of the file without it (6c899cb8...); the code below the header is unchanged.

@@ -1,3 +1,6 @@
+# Derived from the public Kaggle notebook "LB 0.70 | Topology-Safe Solar Filaments Handoff" by phuongncn
+# (https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff), Apache License 2.0.
+# Modified for this repository: the main() entry point is removed; it runs with our own weights, not with the model assets named below. See NOTICE.
 """Public research handoff: topology-safe 4-view refiner TTA.
 
 This inference-only notebook reconstructs Fususu's legitimate LB 0.70 candidate

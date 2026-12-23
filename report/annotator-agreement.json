@@ -1,0 +1,130 @@
+{
+  "observations": 707,
+  "records": 1154,
+  "score07_five_folds": {
+    "medoid": {
+      "pq": 0.4106,
+      "sq": 0.6706,
+      "tp": 3102,
+      "fp": 1801,
+      "fn": 2129
+    },
+    "every_record": {
+      "pq": 0.3998,
+      "sq": 0.668,
+      "tp": 4841,
+      "fp": 3136,
+      "fn": 3358
+    },
+    "medoid_minus_every_record_ci95": [
+      0.0058,
+      0.016
+    ]
+  },
+  "observations_with_several_annotators": {
+    "observations": 296,
+    "annotator_against_annotator": {
+      "pq": 0.3399,
+      "sq": 0.6337,
+      "tp": 4292,
+      "fp": 3709,
+      "fn": 3709,
+      "ci95": [
+        0.3248,
+        0.3554
+      ]
+    },
+    "model_against_annotators": {
+      "pq": 0.394,
+      "sq": 0.6643,
+      "tp": 2998,
+      "fp": 2117,
+      "fn": 1995,
+      "ci95": [
+        0.3813,
+        0.4068
+      ]
+    },
+    "model_minus_annotators_ci95": [
+      0.0392,
+      0.0682
+    ]
+  },
+  "nearest_training_image": {
+    "share_within_24_hours": 0.2885,
+    "share_within_72_hours": 0.7199,
+    "share_within_336_hours": 0.9703,
+    "within_72_hours": {
+      "observations": 509,
+      "pq": 0.4124,
+      "sq": 0.6705,
+      "tp": 2268,
+      "fp": 1348,
+      "fn": 1491,
+      "ci95": [
+        0.4012,
+        0.4239
+      ]
+    },
+    "beyond_72_hours": {
+      "observations": 198,
+      "pq": 0.4056,
+      "sq": 0.6709,
+      "tp": 834,
+      "fp": 453,
+      "fn": 638,
+      "ci95": [
+        0.3861,
+        0.424
+      ]
+    }
+  },
+  "submitted-fold0": {
+    "medoid": {
+      "pq": 0.4491,
+      "sq": 0.6806,
+      "tp": 673,
+      "fp": 284,
+      "fn": 410
+    },
+    "every_record": {
+      "pq": 0.4363,
+      "sq": 0.6757,
+      "tp": 1066,
+      "fp": 525,
+      "fn": 645
+    }
+  },
+  "semantic-unet-fold1": {
+    "medoid": {
+      "pq": 0.3402,
+      "sq": 0.6709,
+      "tp": 640,
+      "fp": 838,
+      "fn": 406
+    },
+    "every_record": {
+      "pq": 0.33,
+      "sq": 0.6699,
+      "tp": 1016,
+      "fp": 1440,
+      "fn": 653
+    }
+  },
+  "yolo11-fold1": {
+    "medoid": {
+      "pq": 0.3568,
+      "sq": 0.6372,
+      "tp": 588,
+      "fp": 466,
+      "fn": 458
+    },
+    "every_record": {
+      "pq": 0.3498,
+      "sq": 0.639,
+      "tp": 946,
+      "fp": 841,
+      "fn": 723
+    }
+  }
+}

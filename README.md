@@ -4,12 +4,14 @@ Solution of team **OAO noir** to the [Solar Filament Segmentation Challenge 2026
 
 **Technical report:** [`report/filament-segmentation-2026-report.pdf`](report/filament-segmentation-2026-report.pdf)
 
-A Mask R-CNN detector proposes one mask per filament on the full-disk image, and a U-Net refiner redraws every detection on a native-resolution crop. The output is a set of pairwise disjoint instance masks. Both networks are trained only on the competition training annotations, starting from generic COCO and ImageNet weights.
+A Mask R-CNN detector proposes one mask per filament on the full-disk image, and a U-Net refiner redraws every detection on a crop that is cut from the original 2048 x 2048 image and resized to 256 x 256. The output is a set of pairwise disjoint instance masks. Both networks are trained only on the competition training annotations, starting from generic COCO and ImageNet weights.
 
 | | |
 |---|---|
 | Public leaderboard PQ (submission 58176807) | **0.37** |
+| Private leaderboard PQ (same file) | **0.34** |
 | Held-out PQ, pooled over 707 observations in five folds | **0.412** (95% bootstrap interval 0.402–0.422) |
+| Agreement between two human annotators, same metric, 296 images | 0.340 (our held-out masks against the same annotators: 0.394) |
 | Held-out PQ per fold | 0.449, 0.412, 0.381, 0.407, 0.408 (mean 0.411, sample SD 0.024) |
 | Matched instances of fold 0 (673) | IoU median 0.689, Dice median 0.816 |
 | Refiner ablation on fold 0 | PQ 0.380 with detector masks only, 0.444 with a single refiner pass, **0.449** with guarded flip averaging |
@@ -30,10 +32,11 @@ A Mask R-CNN detector proposes one mask per filament on the full-disk image, and
 | `src/data.py` | Observation-grouped folds and medoid-annotator selection |
 | `src/metrics.py`, `score_oof.py`, `baseline/pool_oof.py` | PQ, one-to-many / many-to-one counts, pooling over folds |
 | `baseline/grid_pooled.py`, `baseline/grid_report.py` | Five-fold configuration grid and bootstrap interval |
+| `score_all_records.py`, `report/held-out/` | Stored held-out predictions, scored against every annotator record and annotators against each other |
 | `baseline/ablate_refiner.py` | Refiner ablation on a held-out fold (detector masks only, single pass, guarded flip averaging) |
 | `check_submission.py` | Coverage, emptiness and overlap checks of a submission file |
 | `tests/` | Unit tests of scoring, data preparation and pipeline components |
-| `report/` | Technical report (PDF) and the refiner ablation output |
+| `report/` | Technical report (PDF), refiner ablation, five-fold grid and annotator-agreement outputs |
 
 ## Reproduce the submission
 
@@ -65,17 +68,20 @@ export FILAMENT_DATA_ROOT=/path/to/MAGFiLO_1.0_Kaggle_2026
 python train.py --baseline-fold 0          # train on folds 1-4, predict and score fold 0
 python score_oof.py --train-json $FILAMENT_DATA_ROOT/train/MAGFiLO_1.0_Annotations_kaggle2026_train.json \
     --predictions oof.csv --fold 0          # re-score a held-out CSV
-python -m baseline.pool_oof out-fold0 out-fold1 out-fold2 out-fold3 out-fold4   # pool five folds from summed counts
+python -m baseline.pool_oof out-fold0 out-fold1 out-fold2 out-fold3 out-fold4   # pool five folds from summed counts (score 0.7, no filter: PQ 0.411)
+python score_all_records.py --train-json $FILAMENT_DATA_ROOT/train/MAGFiLO_1.0_Annotations_kaggle2026_train.json   # needs no GPU
 python -m unittest discover -s tests -v    # 12 unit tests
 ```
+
+The submitted configuration (score 0.8, area filter, PQ 0.412) is scored by `baseline/grid_pooled.py run` for each fold and `baseline/grid_pooled.py pool` over the five results; `baseline/grid_report.py` adds the interval. Their outputs are in `report/grid-*.json`.
 
 Evaluation protocol:
 
 - **Grouped folds.** The 707 training observations (1,154 annotator records) are split into five folds by observation, so all annotators of one image stay on the same side of a split.
-- **Medoid reference.** For each observation the annotator with the highest mean semantic IoU to the other annotators is the training target and the validation reference; with two annotators they tie and the record with the lower identifier is used.
-- **Metric.** The competition PQ with matches at IoU > 0.5, plus a strict one-to-one variant, and counts of one-to-many and many-to-one relations at any positive overlap. Scores here use the medoid record only; the organiser's [self-evaluation notebook](https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook) scores predictions against every annotator record and pools the counts, so held-out values are not directly comparable with leaderboard scores.
+- **Medoid reference.** For each observation the annotator with the highest mean semantic IoU to the other annotators is the training target and the validation reference; with two annotators they tie and the record whose identifier sorts first is used.
+- **Metric.** The competition PQ with matches at IoU > 0.5, plus a strict one-to-one variant, and counts of one-to-many and many-to-one relations at any positive overlap. Scores here use the medoid record only; the organiser's [self-evaluation notebook](https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook) scores predictions against every annotator record and pools the counts, which lowers the pooled value of the score-0.7 run from 0.411 to 0.400.
 - **Pooling and uncertainty.** PQ over several folds is computed from summed TP, FP, FN and IoU totals. The 95% interval is a percentile bootstrap over the 707 held-out observations (1,000 resamples).
-- **Selection.** The detector score and the minimum area were selected on fold 1 and confirmed on fold 0.
+- **Selection.** The detector score and the minimum area were selected on fold 1 and applied unchanged to fold 0. A 20-configuration grid was also run on all five folds, so the pooled value may be slightly optimistic.
 - **Provenance.** Every training run records hashes of the annotation file, each image, the source code, the settings and the environment; pooling refuses folds whose hashes or split membership disagree.
 
 Held-out comparison on the same folds:
@@ -98,10 +104,18 @@ Public PQ is the leaderboard score of the fold-0 model run with that configurati
 
 Kaggle Python 3.13.16, PyTorch 2.11.0+cu130, torchvision 0.26.0+cu130, NumPy 2.1.3, pandas 2.3.3, OpenCV 4.14.0.94, SciPy 1.16.3, pycocotools 2.0.10, on Tesla T4 GPUs. `requirements.txt` pins the package versions.
 
+## Prior work
+
+Pipelines of a detector and a U-Net have been used for solar filaments before: [Diercke et al. 2024](https://doi.org/10.1051/0004-6361/202348314) combine YOLOv5 and a U-Net on ChroTel, GONG and Kanzelhöhe images. The specific design used here, Mask R-CNN followed by a U-Net that redraws each detection on its own crop, is taken from nomannic19's public notebook (below).
+
 ## Data and credits
 
 Only the competition training images and annotations are used for training, and only the test images are read at inference. No external solar data, test annotation, lookup table or precomputed prediction is used.
 
-The training and crop code derives from [Nomannic19's notebook](https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner) (Apache-2.0), and the per-image inference code in `baseline/handoff.py` from [phuongncn's notebook](https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff) (author display name Fususu). The grouped held-out design was informed by [ektarr's notebook](https://www.kaggle.com/code/ektarr/new-metric-solar-filament). All weights in this repository were trained by us from generic COCO and ImageNet initialisations under the protocol above.
+The training and crop code derives from [Nomannic19's notebook](https://www.kaggle.com/code/nomannic19/cv-solar-filament-mask-r-cnn-u-net-refiner) (Apache-2.0), and the per-image inference code in `baseline/handoff.py` from [phuongncn's notebook](https://www.kaggle.com/code/phuongncn/lb-0-70-topology-safe-solar-filaments-handoff) (author display name Fususu, Apache-2.0). The grouped held-out design was informed by [ektarr's notebook](https://www.kaggle.com/code/ektarr/new-metric-solar-filament). All weights in this repository were trained by us from generic COCO and ImageNet initialisations under the protocol above.
 
-Code in this repository is released under the MIT licence (`LICENSE`); files derived from the notebooks above remain under their original terms (see `NOTICE`).
+Code in this repository is released under the MIT licence (`LICENSE`); `baseline/detector.py`, `baseline/refiner.py` and `baseline/handoff.py` derive from the notebooks above and stay under Apache-2.0 (see `NOTICE`).
+
+## Use of AI tools
+
+Claude (Anthropic) and Codex (OpenAI) agents wrote the code that is not derived from the notebooks above, ran the experiments and drafted the report, under the direction of the author, who is responsible for the content. Section 4 of the report has the full statement.
